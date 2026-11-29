@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* One solid primary colour (olive green). No gradients anywhere. */
+:root {
+  --background: #fbfaf7;
+  --foreground: #1c1f1b;
+  --card: #ffffff;
+  --muted: #f1efe9;
+  --muted-foreground: #5b6159;
+  --border: #e3e0d6;
+  --primary: #2f6b4f;
+  --primary-foreground: #ffffff;
+  --ring: #2f6b4f;
+  --destructive: #b3261e;
+}
+
+.dark {
+  --background: #121512;
+  --foreground: #eceee8;
+  --card: #1a1e19;
+  --muted: #20251f;
+  --muted-foreground: #a2a89d;
+  --border: #2d332c;
+  --primary: #5fa583;
+  --primary-foreground: #0c140f;
+  --ring: #5fa583;
+  --destructive: #f2877f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --font-sans: var(--font-latin), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-latin), var(--font-arabic), ui-serif, Georgia, serif;
+  --radius-lg: 0.75rem;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+  html[dir="rtl"] .font-display { letter-spacing: 0; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

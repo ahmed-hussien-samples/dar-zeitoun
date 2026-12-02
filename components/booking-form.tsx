@@ -28,12 +28,7 @@ export function BookingSection() {
     setErrors({});
     setStatus("sending");
     try {
-      const res = await fetch("/api/booking", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
-      });
-      if (!res.ok) throw new Error(String(res.status));
+      await new Promise((r) => setTimeout(r, 600)); // front-end demo: nothing is sent anywhere
       setDone({ name: parsed.data.name, date: parsed.data.date, time: parsed.data.time });
       setStatus("done");
     } catch {

@@ -63,6 +63,10 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${fraunces.variable} ${cairo.variable}`}
     >
+      <head>
+        <link rel="stylesheet" href="/dar-zeitoun/motion.css" />
+        <script defer src="/dar-zeitoun/motion.js" />
+      </head>
       <body className="min-h-screen antialiased">
         <NextIntlClientProvider>
           <ThemeProvider>{children}</ThemeProvider>

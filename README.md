@@ -1,30 +1,26 @@
-# Dar Zeitoun: bilingual restaurant site (sample project)
+# Dar Zeitoun (full-stack sample project)
 
-A **sample project** (fictional restaurant, mock data, sample address and prices). Not client work.
+A sample restaurant site, not a real restaurant and not client work.
 
-Bilingual (English / Arabic with full RTL) landing site with an online menu and a booking form.
+**Live demo:** https://ahmed-hussien-samples.github.io/dar-zeitoun/
+**API:** https://dar-zeitoun-api.ahmed-hussien-portfolio-587.workers.dev/api/health
 
 ## Stack
-Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · shadcn/ui-style components (Radix Slot, cva) · next-intl · next-themes · zod · Resend (optional)
+- **Frontend** (`web/`): React 19 + Vite + TypeScript, Tailwind CSS v4, shadcn-style components, React Router, English and Arabic (RTL), light and dark mode.
+- **Backend** (`api/`): Hono REST API on Cloudflare Workers, Zod validation, Neon serverless Postgres (`dz_bookings`).
 
-## Features
-- `/en` and `/ar` routes, `dir` and `lang` set per locale, language switch in the header
-- Light and dark mode (follows system, toggle in header), one solid primary colour, no gradients
-- Menu with category tabs (data in `lib/menu.ts`, copy in `messages/*.json`)
-- Booking form: client and server validation with the same zod schema (`lib/booking.ts`)
-- Node API route `POST /api/booking` (`app/api/booking/route.ts`): sends email through Resend if `RESEND_API_KEY` is set, otherwise logs it (stub mode)
-- SEO: per-locale title/description, canonical + hreflang alternates, Open Graph, `sitemap.xml`, `robots.txt`, JSON-LD `Restaurant`, icon
+## What the backend does
+- `POST /api/bookings`: validates the request and stores it. Capacity is 64 seats per half-hour slot across all visitors; the capacity check and the insert are one SQL statement, so two requests cannot oversell a slot (409 `full`).
+- `GET /api/bookings`, `DELETE /api/bookings/:id`: a visitor sees and cancels only their own requests (anonymous workspace ID kept in the browser, sent as `X-Workspace`).
+- `GET /api/availability?date=`: seats left per slot.
+- No email is sent in this demo. The original Next.js version used Resend; that code is in git history (commit 7ec5c13).
 
-## Run
-```bash
-npm install
-cp .env.example .env.local   # optional
-npm run dev                  # http://localhost:3000 (redirects to /en)
-npm run build && npm start
-```
+Do not enter real personal data. Arabic copy needs a native review.
 
-## Free hosting
-Vercel Hobby plan (free) works as is. Set `NEXT_PUBLIC_SITE_URL` to the final URL so sitemap and canonical links are correct. Resend's free tier covers the email (set `RESEND_API_KEY`, `BOOKING_TO_EMAIL`, `BOOKING_FROM_EMAIL`).
+## Run locally
+    cd api && npm install && DATABASE_URL=postgres://... ADMIN_KEY=dev npm run dev
+    curl -X POST localhost:8787/api/migrate -H 'X-Admin: dev'
+    cd web && npm install && VITE_API_URL=http://localhost:8787 npm run dev
 
-## Make it yours
-Replace the name, copy and menu in `messages/` and `lib/menu.ts`; change the primary colour in `app/globals.css` (`--primary`).
+## Deploy
+API: `wrangler secret put DATABASE_URL`, `wrangler secret put ADMIN_KEY`, `wrangler deploy`. Web: build with `VITE_BASE=/dar-zeitoun/ VITE_API_URL=<api url>`, publish `dist/` (copy `index.html` to `404.html`).

@@ -174,7 +174,7 @@
     "submit": "Request booking",
     "sending": "Sending...",
     "successTitle": "Request received",
-    "successText": "Thank you, {name}. We will confirm {date} at {time} by email.",
+    "successText": "Thank you, {name}. Your request for {date} at {time} is saved. This is a sample site, so no confirmation email is sent.",
     "another": "Make another request",
     "error": "Something went wrong. Please try again.",
     "validation": {
